@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: pw4-port <pw4-port@localhost>
+Date: Sun, 27 Dec 2026 09:30:00 +0800
+Subject: [PATCH] PW4 Android: rex_hall reports SW_LID so the cover sleeps and
+ wakes Android
+
+Amazon's rex_hall.c explicitly does "#undef HALL_INPUT_EVENT", so the driver
+only emits Lab126-specific uevents (HALLSENSOR=closed/opened) and sysfs nodes
+for the stock Kindle framework. AOSP 8.1's config_lidControlsSleep=true (inherited
+from PW3) listens for EV_SW/SW_LID instead, so closing or opening the magnetic
+cover has no effect under Readom; only the power key sleeps and wakes the device.
+
+All the input_dev plumbing is already present in rex_hall.c behind
+HALL_INPUT_EVENT: probe allocates/registers an input device with EV_SW/SW_LID
+and hall_detwq_handler reports input_report_switch(input, SW_LID, hall_event)
+(1 = closed, 0 = open). The GPIO is hall_int_n on gpio4 23 (active low, so a
+low level means closed), and IRQ wake plus IRQF_EARLY_RESUME are already enabled
+in probe and rex_hall_suspend. CONFIG_INPUT=y and CONFIG_INPUT_EVDEV=y are
+already set in the stock kernel config.
+
+Enable that existing input path with a one-line change; no DT or framework
+changes are needed.
+---
+ drivers/char/rex_hall.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/char/rex_hall.c b/drivers/char/rex_hall.c
+--- a/drivers/char/rex_hall.c
++++ b/drivers/char/rex_hall.c
+@@ -59,7 +59,7 @@
+
+ #define HALL_IRQ_TRIGGER (IRQF_TRIGGER_RISING|IRQF_TRIGGER_FALLING|IRQF_EARLY_RESUME)
+
+-#undef HALL_INPUT_EVENT
++#define HALL_INPUT_EVENT
+
+ /* Hall Sensor States */
+ typedef enum _hall_state {
