@@ -29,7 +29,7 @@
     <!-- The frontlight has the Kindle's 26 steps (lights/lights.c): 1..255 is
          spread evenly over them, 0 is off. AOSP's lowest setting of 10 would
          cut off the faintest step; 225 is step 22, the Kindle's own default. -->
-    <integer name="config_screenBrightnessSettingMinimum">1</integer>
+    <integer name="config_screenBrightnessSettingMinimum">0</integer>
     <integer name="config_screenBrightnessSettingDefault">225</integer>
     <bool name="config_dreamsSupported">false</bool>
     <!-- This product provides STA only; reject AP/LOHS before stopping STA. -->
