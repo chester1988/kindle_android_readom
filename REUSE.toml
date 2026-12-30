@@ -5,6 +5,13 @@ version = 1
 SPDX-PackageName = "Readom"
 SPDX-PackageDownloadLocation = "NOASSERTION"
 
+# Written for the PW4 continuation maintainer.
+[[annotations]]
+path = "pw4-mod/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 chester1988"
+SPDX-License-Identifier = "Apache-2.0"
+
 # Written for this project: code and documents under Apache-2.0 (README.md, "许可").
 [[annotations]]
 path = "**"

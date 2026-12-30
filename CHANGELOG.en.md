@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0.3-pw4mod-1 (first continuation edition, 2026-12-31)
+
+**Origin**: forked from [zmnqaz/kindle_android_readom](https://github.com/zmnqaz/kindle_android_readom) `v1.0.3` (upstream is no longer maintained). Upstream chain: hbyxabc (小蹦大侠) original → zmnqaz (ZM) PW4 port → this continuation.
+
+**Four comfort patches verified on a real Kindle Paperwhite 4 (stock firmware 5.18.1.1.1 / Readom v1.0.3)**:
+
+1. **Frontlight really turns off at the lowest step**: `config_screenBrightnessSettingMinimum` 1→0; leftmost = brightness 0 = frontlight off; still 25 steps.
+2. **Cover sleep / wake**: enable `HALL_INPUT_EVENT` in `rex_hall`; kernel patch `0038-PW4-Android-rex_hall-report-SW_LID-for-cover.patch`, rebuilt and tested on the device.
+3. **WeRead comment-sheet scroll buttons**: standalone normal APK `org.readom.commentscrollpad`; an accessibility overlay shows ▲/▼ on the bottom-right of the comment sheet opened from a highlight; download from this edition's Release.
+4. **Brightness slider as a 25-cell grid**: the shared `ToggleSeekBar` (dropdown panel and Settings → Brightness dialog) becomes 25 horizontal rectangular cells with − on the left and + on the right; tap a cell to pick a step, −/+ do not repeat on hold, 0 = all empty; self-drawn, no animation, no extra battery cost.
+
+**Verification boundary**: all four were tested on the device. A single-row vertical variant attempted on the evening of 12-30 caused repeated SystemUI VerifyError crashes and was rolled back; it is not released. 10h18m of everyday use went from 100% to 87% (2h04m screen-on), with no abnormal wakeups or SystemUI crashes.
+
+**Install / upgrade**: same as ZM v1.0.3 — copy `Readom.sh` from this edition's Release to the Kindle's `documents` folder; `data.img` is untouched, so books, login and installed apps stay. Install `CommentScrollPad.apk` from the Release separately and enable its accessibility service. See `pw4-mod/README.md`.
+
+---
+
+
 What changed in each release, and **how far it was verified on the device**. Everything here was run
 on that one Kindle Paperwhite 3; anything that was not says so plainly rather than being glossed
 over. This file is the repository's own record — the website's changelog and the GitHub Release

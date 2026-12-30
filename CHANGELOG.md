@@ -1,5 +1,23 @@
 # 更新日志
 
+## v1.0.3-pw4mod-1（延续版第一版，2026-12-31）
+
+**来源**：fork 自 [zmnqaz/kindle_android_readom](https://github.com/zmnqaz/kindle_android_readom) 的 `v1.0.3`（上游已停止更新）；上游来源链为 hbyxabc（小蹦大侠）原版 → zmnqaz（ZM）PW4 移植版 → 本延续版。
+
+**在 Kindle Paperwhite 4（原厂固件 5.18.1.1.1 / Readom v1.0.3）真机验证通过的四项舒适补丁**：
+
+1. **前光最低档真正关闭**：`config_screenBrightnessSettingMinimum` 1→0，滑杆最左 = brightness 0 = 前光全灭；25 档数量不变。
+2. **合盖休眠 / 开盖唤醒**：启用 `rex_hall` 的 `HALL_INPUT_EVENT`，内核补丁 `0038-PW4-Android-rex_hall-report-SW_LID-for-cover.patch`；已随重建内核在真机跑通。
+3. **微信读书评论区滚动按钮**：独立普通 APK `org.readom.commentscrollpad`，通过无障碍在「正文划线点开的评论弹层」右下角显示 ▲/▼，不遮挡内容；从本版 Release 下载安装。
+4. **亮度滑杆改为 25 格方格条**：下拉面板与「设置→亮度」弹窗共用的 `ToggleSeekBar` 改为 25 格横向长方格 + 左 − 右 +；点格选档、−/+ 单击不连发、0 全灭；自绘无动画、不增加耗电。
+
+**验证边界**：以上四项均在本机真机实测；12-30 晚间尝试的单行竖长方格版本因 SystemUI VerifyError 连续崩溃，已放弃并回退到本版实测通过的横向长方格，不发布。10 小时 18 分日常使用耗电 100%→87%（其中亮屏 2 小时 4 分），无异常唤醒与 SystemUI 崩溃。
+
+**安装与升级**：与 ZM v1.0.3 相同，把本版 Release 的 `Readom.sh` 拷进 Kindle 盘 `documents`；升级不覆盖 `data.img`，书、登录与已装应用保留。评论区按钮需另装 Release 中的 `CommentScrollPad.apk` 并开启无障碍。详见 `pw4-mod/README.md`。
+
+---
+
+
 每一版改了什么，以及**在设备上验到哪里了**。这里的每一条都是在那台 Kindle Paperwhite 3
 上跑出来的；没上机的照原样标出来，不含糊过去。这份文件是仓库里的那一份记录，官网的更新日志和
 GitHub Releases 的说明都从它来。

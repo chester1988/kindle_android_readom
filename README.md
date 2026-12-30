@@ -1,6 +1,18 @@
+<!-- 本段由延续版维护者添加，以下原版内容保持不变。 -->
+
+> **本仓库是延续版维护，不是 Readom 官方仓库。**
+> - **地基**：Readom 原版由 [hbyxabc](https://github.com/hbyxabc/readom)（B 站：小蹦大侠）创作，原版支持 Kindle Paperwhite 3，官网 [readom.app](https://readom.app)。
+> - **改建**：[zmnqaz](https://github.com/zmnqaz/kindle_android_readom)（ZM）将其移植到 Kindle Paperwhite 第十代，发布 v1.0.3 后已停止更新；本仓库直接 fork 自他的 v1.0.3。
+> - **装修**：本仓库由 [chester1988](https://github.com/chester1988) 继续维护，在 v1.0.3 基础上增补舒适补丁并长期更新。
+>
+> 上游的设计、代码、署名与许可原样保留，详见下方原版说明与 `THIRD_PARTY.md`。
+> 用 Kindle Paperwhite 3 的请去原版官网 [readom.app](https://readom.app)；本延续版的问题请在本仓库提 Issue，不要打扰原作者。
+>
+> **本版下载**：[`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1)（基于 ZM v1.0.3，附可直接安装的 `Readom.sh` 与评论区滚动按钮 APK）；改动明细见 [`CHANGELOG.md`](CHANGELOG.md) 顶部与 [`pw4-mod/README.md`](pw4-mod/README.md)。
+
 <h1 align="center">Readom 第十代移植版</h1>
 
-<p align="center"><b>让 Kindle Paperwhite 4 读上微信读书。</b><br><b>只支持 KPW4</b>（Kindle Paperwhite 第十代，2018 款；原厂系统 5.18.1 和 5.18.1.1.1，均实测通过；更早的版本先升级到 5.18.1.1.1），其他型号都不支持；Kindle Paperwhite 3 请用原版 <a href="https://readom.app">readom.app</a>。<br>把 Readom 的 Android 8.1 搬到 Kindle 第十代（Kindle Paperwhite 4，2018 款），Kindle 原厂系统原样保留。</p>
+<p align="center"><b>让 Kindle Paperwhite 4 读上微信读书。</b><br><b>只支持 KPW4</b>（Kindle Paperwhite 第十代，2018 款；原厂系统 5.18.1.1.1 实测通过，其他版本也能装但没测过），其他型号都不支持；Kindle Paperwhite 3 请用原版 <a href="https://readom.app">readom.app</a>。<br>把 Readom 的 Android 8.1 搬到 Kindle 第十代（Kindle Paperwhite 4，2018 款），Kindle 原厂系统原样保留。</p>
 
 <p align="center">
   <a href="https://github.com/zmnqaz/kindle_android_readom/actions/workflows/tests.yml"><img src="https://github.com/zmnqaz/kindle_android_readom/actions/workflows/tests.yml/badge.svg?branch=kpw4" alt="测试"></a>
@@ -21,7 +33,7 @@
 
 ## 安装（v1.0.3）
 
-下载：[`Readom.sh`](https://github.com/zmnqaz/kindle_android_readom/releases/download/v1.0.3/Readom.sh)（约 17 MB）· [发布页](https://github.com/zmnqaz/kindle_android_readom/releases/tag/v1.0.3)。支持原厂系统 5.18.1、5.18.1.1.1（均实测通过），更早的版本（5.16、5.17）先升级到 5.18.1.1.1；首次安装要 2.8 GB 空闲空间、40% 以上电量；系统包约 194 MB，Kindle 会自己联网下载。
+下载：[`Readom.sh`](https://github.com/zmnqaz/kindle_android_readom/releases/download/v1.0.3/Readom.sh)（约 17 MB）· [发布页](https://github.com/zmnqaz/kindle_android_readom/releases/tag/v1.0.3)。原厂系统 5.18.1.1.1 实测通过，其他版本没测过；首次安装要 2.8 GB 空闲空间、40% 以上电量；系统包约 194 MB，Kindle 会自己联网下载。
 
 两种装法，结果一样：
 
