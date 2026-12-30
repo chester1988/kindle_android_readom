@@ -2,7 +2,7 @@
 
 ## v1.0.3-pw4mod-1 (first continuation edition, 2026-12-31)
 
-**Origin**: forked from [zmnqaz/kindle_android_readom](https://github.com/zmnqaz/kindle_android_readom) `v1.0.3` (upstream is no longer maintained). Upstream chain: hbyxabc (小蹦大侠) original → zmnqaz (ZM) PW4 port → this continuation.
+**Origin**: forked from [zmnqaz/kindle_android_readom](https://github.com/zmnqaz/kindle_android_readom) `v1.0.3` (upstream is no longer maintained). Upstream chain: hbyxabc (小蹦大侠) original → zmnqaz PW4 port → this continuation.
 
 **Four comfort patches verified on a real Kindle Paperwhite 4 (stock firmware 5.18.1.1.1 / Readom v1.0.3)**:
 
@@ -13,7 +13,7 @@
 
 **Verification boundary**: all four were tested on the device. A single-row vertical variant attempted on the evening of 12-30 caused repeated SystemUI VerifyError crashes and was rolled back; it is not released. 10h18m of everyday use went from 100% to 87% (2h04m screen-on), with no abnormal wakeups or SystemUI crashes.
 
-**Install / upgrade**: same as ZM v1.0.3 — copy `Readom.sh` from this edition's Release to the Kindle's `documents` folder; `data.img` is untouched, so books, login and installed apps stay. Install `CommentScrollPad.apk` from the Release separately and enable its accessibility service. See `pw4-mod/README.md`.
+**Install / upgrade**: same as zmnqaz's v1.0.3 — copy `Readom.sh` from this edition's Release to the Kindle's `documents` folder; `data.img` is untouched, so books, login and installed apps stay. Install `CommentScrollPad.apk` from the Release separately and enable its accessibility service. See `pw4-mod/README.md`.
 
 ---
 

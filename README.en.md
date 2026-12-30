@@ -2,13 +2,13 @@
 
 > **This is a continuation repository, not the official Readom repository.**
 > - **Foundation**: Readom was created by [hbyxabc](https://github.com/hbyxabc/readom) (Bilibili: 小蹦大侠) for the Kindle Paperwhite 3; website [readom.app](https://readom.app).
-> - **Port**: [zmnqaz](https://github.com/zmnqaz/kindle_android_readom) (ZM) ported it to the Kindle Paperwhite 10th generation, released v1.0.3, and stopped updating it; this repository is forked directly from that v1.0.3.
+> - **Port**: [zmnqaz](https://github.com/zmnqaz/kindle_android_readom) ported it to the Kindle Paperwhite 10th generation, released v1.0.3, and stopped updating it; this repository is forked directly from that v1.0.3.
 > - **Continuation**: maintained by [chester1988](https://github.com/chester1988), adding comfort patches on top of v1.0.3 for long-term use.
 >
 > Upstream design, code, credits and licences are preserved unchanged; see the original text below and `THIRD_PARTY.md`.
 > For the Kindle Paperwhite 3 go to [readom.app](https://readom.app); report issues about this continuation here, not to the original author.
 >
-> **This edition**: [`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1), based on ZM v1.0.3, with a ready-to-install `Readom.sh` and the comment-sheet scroll-button APK; see the top of [`CHANGELOG.en.md`](CHANGELOG.en.md) and [`pw4-mod/README.md`](pw4-mod/README.md).
+> **This edition**: [`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1), based on zmnqaz's v1.0.3, with a ready-to-install `Readom.sh` and the comment-sheet scroll-button APK; see the top of [`CHANGELOG.en.md`](CHANGELOG.en.md) and [`pw4-mod/README.md`](pw4-mod/README.md).
 
 <h1 align="center">Readom for the Kindle 10th generation</h1>
 

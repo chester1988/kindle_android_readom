@@ -2,13 +2,13 @@
 
 > **本仓库是延续版维护，不是 Readom 官方仓库。**
 > - **地基**：Readom 原版由 [hbyxabc](https://github.com/hbyxabc/readom)（B 站：小蹦大侠）创作，原版支持 Kindle Paperwhite 3，官网 [readom.app](https://readom.app)。
-> - **改建**：[zmnqaz](https://github.com/zmnqaz/kindle_android_readom)（ZM）将其移植到 Kindle Paperwhite 第十代，发布 v1.0.3 后已停止更新；本仓库直接 fork 自他的 v1.0.3。
+> - **改建**：[zmnqaz](https://github.com/zmnqaz/kindle_android_readom)将其移植到 Kindle Paperwhite 第十代，发布 v1.0.3 后已停止更新；本仓库直接 fork 自他的 v1.0.3。
 > - **装修**：本仓库由 [chester1988](https://github.com/chester1988) 继续维护，在 v1.0.3 基础上增补舒适补丁并长期更新。
 >
 > 上游的设计、代码、署名与许可原样保留，详见下方原版说明与 `THIRD_PARTY.md`。
 > 用 Kindle Paperwhite 3 的请去原版官网 [readom.app](https://readom.app)；本延续版的问题请在本仓库提 Issue，不要打扰原作者。
 >
-> **本版下载**：[`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1)（基于 ZM v1.0.3，附可直接安装的 `Readom.sh` 与评论区滚动按钮 APK）；改动明细见 [`CHANGELOG.md`](CHANGELOG.md) 顶部与 [`pw4-mod/README.md`](pw4-mod/README.md)。
+> **本版下载**：[`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1)（基于 zmnqaz 的 v1.0.3，附可直接安装的 `Readom.sh` 与评论区滚动按钮 APK）；改动明细见 [`CHANGELOG.md`](CHANGELOG.md) 顶部与 [`pw4-mod/README.md`](pw4-mod/README.md)。
 
 <h1 align="center">Readom 第十代移植版</h1>
 
