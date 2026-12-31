@@ -1,18 +1,123 @@
-<!-- 本段由延续版维护者添加，以下原版内容保持不变。 -->
+<h1 align="center">Readom 第十代 · 延续版</h1>
 
-> **本仓库是延续版维护，不是 Readom 官方仓库。**
-> - **地基**：Readom 原版由 [hbyxabc](https://github.com/hbyxabc/readom)（B 站：小蹦大侠）创作，原版支持 Kindle Paperwhite 3，官网 [readom.app](https://readom.app)。
-> - **改建**：[zmnqaz](https://github.com/zmnqaz/kindle_android_readom)将其移植到 Kindle Paperwhite 第十代，发布 v1.0.3 后已停止更新；本仓库直接 fork 自他的 v1.0.3。
-> - **装修**：本仓库由 [chester1988](https://github.com/chester1988) 继续维护，在 v1.0.3 基础上增补舒适补丁并长期更新。
+<p align="center"><b>在小蹦大侠打的地基、zmnqaz 改建的 PW4 上，继续装修。</b><br>
+<b>只支持 KPW4</b>（Kindle Paperwhite 第十代，2018 款；原厂系统 5.18.1.1.1 实测通过），其他型号都不支持；
+Kindle Paperwhite 3 请用原版 <a href="https://readom.app">readom.app</a>。<br>
+四项舒适度补丁均在真机逐项验证；不写原厂分区、不改引导，随时可以切回 Kindle 原厂系统。</p>
+
+<p align="center">
+  <a href="#安装本版v103-pw4mod-1"><img src="https://img.shields.io/badge/当前版本-v1.0.3--pw4mod--1-1F2937?style=flat-square" alt="版本"></a>
+  <a href="#许可"><img src="https://img.shields.io/badge/许可-Apache--2.0%20%2F%20GPL--2.0-blue?style=flat-square" alt="许可"></a>
+  <a href="#本版新增了什么"><img src="https://img.shields.io/badge/设备-Kindle%20Paperwhite%204-0F766E?style=flat-square" alt="设备"></a>
+  <a href="#持续更新"><img src="https://img.shields.io/badge/状态-持续维护-15803D?style=flat-square" alt="状态"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1"><b>下载 v1.0.3-pw4mod-1</b></a> ·
+  <a href="#安装本版v103-pw4mod-1">安装本版</a> ·
+  <a href="#本版新增了什么">四项补丁</a> ·
+  <a href="#改前改后">前后对比</a> ·
+  <a href="CHANGELOG.md">更新日志</a> ·
+  <a href="https://github.com/chester1988/kindle_android_readom/issues">反馈问题</a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="https://github.com/zmnqaz/kindle_android_readom">上游 zmnqaz</a>
+</p>
+
+> **这里不是 Readom 官方仓库，而是延续版维护。**
+> - **地基**：Readom 原版由 [小蹦大侠（hbyxabc）](https://github.com/hbyxabc/readom) 创作，支持 Kindle Paperwhite 3，官网 [readom.app](https://readom.app)。
+> - **改建**：[zmnqaz](https://github.com/zmnqaz/kindle_android_readom) 将其移植到 Kindle Paperwhite 第十代（PW4），发布 v1.0.3 后停止更新；本仓库直接 fork 自他的 `kpw4` 分支。
+> - **装修**：本仓库由 [chester1988](https://github.com/chester1988) 继续维护，在 v1.0.3 基础上增补四项舒适度补丁，并长期更新下去。
 >
-> 上游的设计、代码、署名与许可原样保留，详见下方原版说明与 `THIRD_PARTY.md`。
-> 用 Kindle Paperwhite 3 的请去原版官网 [readom.app](https://readom.app)；本延续版的问题请在本仓库提 Issue，不要打扰原作者。
->
-> **本版下载**：[`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1)（基于 zmnqaz 的 v1.0.3，附可直接安装的 `Readom.sh` 与评论区滚动按钮 APK）；改动明细见 [`CHANGELOG.md`](CHANGELOG.md) 顶部与 [`pw4-mod/README.md`](pw4-mod/README.md)。
+> 上游的设计、代码、署名与许可原样保留，详见下方原始说明与 [`THIRD_PARTY.md`](THIRD_PARTY.md)。
+> **用 Kindle Paperwhite 3 的请去原版官网 [readom.app](https://readom.app)**；本延续版的问题请在本仓库提 Issue，不要打扰原作者。
+
+## 本版新增了什么
+
+下面四项都在 Kindle Paperwhite 4（原厂固件 `5.18.1.1.1`，Readom `v1.0.3`）真机上逐项跑过；改的全是 Kindle 用户盘上的镜像文件与安装脚本：
+
+| | 补丁 | 改了什么 | 真机验证 |
+|---|---|---|---|
+| 01 | **前光最低档真正关闭** | `config_screenBrightnessSettingMinimum` 由 1 改为 0；滑杆最左 = `brightness 0` = 前光全灭 | 已验证：全灭，25 档数量不变 |
+| 02 | **合盖休眠 / 开盖唤醒** | 启用 `rex_hall` 的 `HALL_INPUT_EVENT`，补上 `0038` 内核补丁上报 `SW_LID` | 已验证：合盖即睡、开盖即醒 |
+| 03 | **微信读书评论区滚动按钮** | 独立普通 APK `org.readom.commentscrollpad`，通过无障碍在评论弹层右下角显示 ▲ / ▼ | 已验证：只滚评论、不遮挡内容 |
+| 04 | **亮度滑杆改为 25 格长条** | 下拉面板与「设置→亮度」共用的 `ToggleSeekBar` 改为 25 格横向长方格，左 − 右 + | 已验证：点格选档、−/+ 单击不连发、0 全灭 |
+
+**关于耗电与顺滑度**：第 04 项是自绘控件、无动画、仅在档位变化时重绘；10 小时 18 分钟日常使用（亮屏 2 小时 4 分钟）电量 100% → 87%，无异常唤醒、无 SystemUI 崩溃。
+
+### 改前改后
+
+<p align="center">
+  <img src="pw4-mod/screenshots/04-before-settings-dialog.png" width="420" alt="改前：细滑杆">
+  <img src="pw4-mod/screenshots/04-after-dialog-mid.png" width="420" alt="改后：25 格长条">
+</p>
+<p align="center"><sub>左：改前的细滑杆　｜　右：改后的 25 格方格条（设置 → 显示 → 亮度）</sub></p>
+
+<p align="center">
+  <img src="pw4-mod/screenshots/04-after-qspanel-mid.png" width="420" alt="下拉面板 25 格长条">
+  <img src="pw4-mod/screenshots/comment-scroll-pad-right.png" width="420" alt="评论区滚动按钮">
+</p>
+<p align="center"><sub>左：下拉面板与弹窗共用同一控件　｜　右：微信读书评论弹层右下角 ▲ / ▼</sub></p>
+
+## 安装本版（v1.0.3-pw4mod-1）
+
+下载：[`Readom.sh`](https://github.com/chester1988/kindle_android_readom/releases/download/v1.0.3-pw4mod-1/Readom.sh)（16,786,814 字节，SHA-256 `29bd7334da909fe83501728103004b988a3b3f7eb66c65616a1545d1e9b7b0f3`）·
+[`CommentScrollPad.apk`](https://github.com/chester1988/kindle_android_readom/releases/download/v1.0.3-pw4mod-1/CommentScrollPad.apk)（评论区滚动按钮，16,952 字节，SHA-256 `f4bab81ade695b80702bbe4ab8349eb604cc7932f712953743469ccb8bc588e6`）·
+[`SHA256SUMS`](https://github.com/chester1988/kindle_android_readom/releases/download/v1.0.3-pw4mod-1/SHA256SUMS) · [发布页](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1)。
+
+支持原厂系统 `5.18.1.1.1`；首次安装要约 2.8 GB 空闲空间、40% 以上电量，系统包约 194 MB，Kindle 会自己联网下载。越狱流程沿用上游方案，不属于本项目，请自行判断风险。
+
+两种装法，结果一样：
+
+- **交给 AI**：把下面这段话发给任意 AI 助手，电脑这一侧的事它照着本仓库的安装段落去做，你只负责插拔数据线、在 Kindle 上点几下。
+
+  ```text
+  请读取 https://github.com/chester1988/kindle_android_readom#安装本版v103-pw4mod-1，照着它帮我给 Kindle 第十代越狱并装上这个延续版的 Readom.sh。
+  电脑上的事你能做的就直接做完，做完告诉我结果，不要拆成步骤让我做。
+  要我在 Kindle 上动手的，一次只说一步，等我回话再往下。
+  ```
+
+- **自己一步步装**：开飞行模式、删掉升级残留、把空间临时填满防自动升级 → 用 [Sanctuary](https://kindlemodding.org/jailbreaking/Sanctuary/)（[书伴中文教程](https://bookfere.com/post/1190.html)）越狱，不成功换 [SpiderCat](https://kindlemodding.org/jailbreaking/SpiderCat/) → 删掉填充，把本版 `Readom.sh` 拷进 Kindle 盘的 `documents` → 在书库里点「Readom」。上游的图文步骤见[移植版网站](https://zmnqaz.github.io/kindle_android_readom/#install)。
+
+- **补装评论区滚动按钮**（可选）：把 Release 里的 `CommentScrollPad.apk` 装进 Android，在系统「设置 → 无障碍」里开启「评论区滚动按钮」。它是独立普通 APK，不改动系统镜像。
+
+**升级与回退**：不写原厂分区、不改引导、不覆盖 `data.img`，升级不丢书、登录与已装应用；在 Android 里长按电源键可重启回 Kindle 原厂系统，卡住时按住电源键不放也能回原厂。详细步骤与原理见 [`pw4-mod/README.md`](pw4-mod/README.md)。
+
+## 和上游 zmnqaz v1.0.3 的不同
+
+| | zmnqaz v1.0.3 | 本延续版 v1.0.3-pw4mod-1 |
+|---|---|---|
+| 维护状态 | 2026-11 发布 v1.0.3 后停更 | 由 chester1988 继续维护，按补丁逐个发版 |
+| 最低亮度 | 最低档仍微亮 | 亮度 0 = 前光真正全灭 |
+| 合盖行为 | 无合盖休眠 | 合盖休眠 / 开盖唤醒 |
+| 评论区 | 上下滑可能与正文翻页冲突 | 弹层右下角 ▲ / ▼ 短距滚动，不遮挡内容 |
+| 亮度控件 | 细滑杆 | 25 格横向长方格，点格选档、−/+ 不连发 |
+| 安装与回退 | 不写原厂分区、不覆盖 `data.img` | 完全沿用，未改动 |
+
+## 本仓库的目录
+
+```text
+pw4-mod/
+├── README.md                 # 四项补丁手册：原理、文件位置、构建链与验证记录
+├── apps/CommentScrollPad/    # 微信读书评论区滚动按钮源码（独立 APK）
+├── patches/                  # ToggleSeekBar 25 格方格条 smali 源码
+├── tools/                    # vdex 去加速、ext4 镜像原位补丁与部署脚本
+├── docs/                     # 亮度方格条调试日志与上游 Issue 草稿（仅归档，不发送）
+└── screenshots/              # 真机前后对比截图
+```
+
+四项补丁的独立提交依次为：前光 0 全灭、合盖休眠/唤醒、评论区滚动按钮、亮度 25 格方格条，历史清清楚楚，随时能回退到任意一步。
+
+## 持续更新
+
+沿用上游的维护原则：**继承署名、不写分区不改引导、实测说话、二进制不进源码树、一次提交一件事**。以后每加一个舒适补丁，就做一次独立提交、打一个新版本标签、发一个带 `Readom.sh` 的 Release。
+
+---
+
+## 上游 zmnqaz v1.0.3 的原始说明（以下原样保留）
 
 <h1 align="center">Readom 第十代移植版</h1>
 
-<p align="center"><b>让 Kindle Paperwhite 4 读上微信读书。</b><br><b>只支持 KPW4</b>（Kindle Paperwhite 第十代，2018 款；原厂系统 5.18.1.1.1 实测通过，其他版本也能装但没测过），其他型号都不支持；Kindle Paperwhite 3 请用原版 <a href="https://readom.app">readom.app</a>。<br>把 Readom 的 Android 8.1 搬到 Kindle 第十代（Kindle Paperwhite 4，2018 款），Kindle 原厂系统原样保留。</p>
+<p align="center"><b>让 Kindle Paperwhite 4 读上微信读书。</b><br><b>只支持 KPW4</b>（Kindle Paperwhite 第十代，2018 款；原厂系统 5.18.1 和 5.18.1.1.1，均实测通过；更早的版本先升级到 5.18.1.1.1），其他型号都不支持；Kindle Paperwhite 3 请用原版 <a href="https://readom.app">readom.app</a>。<br>把 Readom 的 Android 8.1 搬到 Kindle 第十代（Kindle Paperwhite 4，2018 款），Kindle 原厂系统原样保留。</p>
 
 <p align="center">
   <a href="https://github.com/zmnqaz/kindle_android_readom/actions/workflows/tests.yml"><img src="https://github.com/zmnqaz/kindle_android_readom/actions/workflows/tests.yml/badge.svg?branch=kpw4" alt="测试"></a>
@@ -33,7 +138,7 @@
 
 ## 安装（v1.0.3）
 
-下载：[`Readom.sh`](https://github.com/zmnqaz/kindle_android_readom/releases/download/v1.0.3/Readom.sh)（约 17 MB）· [发布页](https://github.com/zmnqaz/kindle_android_readom/releases/tag/v1.0.3)。原厂系统 5.18.1.1.1 实测通过，其他版本没测过；首次安装要 2.8 GB 空闲空间、40% 以上电量；系统包约 194 MB，Kindle 会自己联网下载。
+下载：[`Readom.sh`](https://github.com/zmnqaz/kindle_android_readom/releases/download/v1.0.3/Readom.sh)（约 17 MB）· [发布页](https://github.com/zmnqaz/kindle_android_readom/releases/tag/v1.0.3)。支持原厂系统 5.18.1、5.18.1.1.1（均实测通过），更早的版本（5.16、5.17）先升级到 5.18.1.1.1；首次安装要 2.8 GB 空闲空间、40% 以上电量；系统包约 194 MB，Kindle 会自己联网下载。
 
 两种装法，结果一样：
 

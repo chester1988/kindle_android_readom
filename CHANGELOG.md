@@ -1,22 +1,33 @@
 # 更新日志
 
+每一版改了什么，以及**在设备上验到哪里了**。本延续版沿用上游的写法：真机验过的照实写，没上机的标明，不含糊过去；下方原样附上上游 zmnqaz 与 hbyxabc 的原始日志。
+
 ## v1.0.3-pw4mod-1（延续版第一版，2026-12-31）
 
-**来源**：fork 自 [zmnqaz/kindle_android_readom](https://github.com/zmnqaz/kindle_android_readom) 的 `v1.0.3`（上游已停止更新）；上游来源链为 hbyxabc（小蹦大侠）原版 → zmnqazPW4 移植版 → 本延续版。
+**状态：已发行。** 标签 `v1.0.3-pw4mod-1` 指向本版源码；Release 入口 `Readom.sh` 为 16,786,814 字节，SHA-256 `29bd7334da909fe83501728103004b988a3b3f7eb66c65616a1545d1e9b7b0f3`，整份回读核过；另附 `CommentScrollPad.apk`（16,952 字节，`f4bab81a…`）与 `SHA256SUMS`。系统镜像 `system.img` 为 512 MiB，`2de946a2…`，对应早上真机逐项通过的 v2 方格条版本。
 
-**在 Kindle Paperwhite 4（原厂固件 5.18.1.1.1 / Readom v1.0.3）真机验证通过的四项舒适补丁**：
+**来源**：直接 fork 自 [zmnqaz/kindle_android_readom](https://github.com/zmnqaz/kindle_android_readom) 的 `v1.0.3`（上游已停止更新）；完整来源链为 **小蹦大侠（hbyxabc，Readom 原版 PW3）→ zmnqaz（PW4 移植 v1.0.3）→ chester1988（本延续版）**。
 
-1. **前光最低档真正关闭**：`config_screenBrightnessSettingMinimum` 1→0，滑杆最左 = brightness 0 = 前光全灭；25 档数量不变。
-2. **合盖休眠 / 开盖唤醒**：启用 `rex_hall` 的 `HALL_INPUT_EVENT`，内核补丁 `0038-PW4-Android-rex_hall-report-SW_LID-for-cover.patch`；已随重建内核在真机跑通。
-3. **微信读书评论区滚动按钮**：独立普通 APK `org.readom.commentscrollpad`，通过无障碍在「正文划线点开的评论弹层」右下角显示 ▲/▼，不遮挡内容；从本版 Release 下载安装。
-4. **亮度滑杆改为 25 格方格条**：下拉面板与「设置→亮度」弹窗共用的 `ToggleSeekBar` 改为 25 格横向长方格 + 左 − 右 +；点格选档、−/+ 单击不连发、0 全灭；自绘无动画、不增加耗电。
+**在 Kindle Paperwhite 4（原厂 5.18.1.1.1 / Readom v1.0.3）真机逐项验证的四项舒适补丁**：
 
-**验证边界**：以上四项均在本机真机实测；12-30 晚间尝试的单行竖长方格版本因 SystemUI VerifyError 连续崩溃，已放弃并回退到本版实测通过的横向长方格，不发布。10 小时 18 分日常使用耗电 100%→87%（其中亮屏 2 小时 4 分），无异常唤醒与 SystemUI 崩溃。
+1. **前光最低档真正关闭**：`config_screenBrightnessSettingMinimum` 1→0，滑杆最左 = `brightness 0` = 前光全灭；25 档数量不变。
+2. **合盖休眠 / 开盖唤醒**：启用 `rex_hall` 的 `HALL_INPUT_EVENT`，内核补丁 `0038-PW4-Android-rex_hall-report-SW_LID-for-cover.patch`；随重建内核跑通，合盖即睡、开盖即醒。
+3. **微信读书评论区滚动按钮**：独立普通 APK `org.readom.commentscrollpad`，通过无障碍在「正文划线点开的评论弹层」右下角显示 ▲ / ▼，只滚评论、不带动正文翻页、不遮挡内容；从本版 Release 下载安装。
+4. **亮度滑杆改为 25 格方格条**：下拉面板与「设置→亮度」弹窗共用的 `ToggleSeekBar` 改为 25 格横向长方格（每格约 27×18px）+ 左 − 右 +；点格选档、−/+ 单击不连发、0 全灭；自绘无动画、仅档位变化时重绘。
 
-**安装与升级**：与 zmnqaz 的 v1.0.3 相同，把本版 Release 的 `Readom.sh` 拷进 Kindle 盘 `documents`；升级不覆盖 `data.img`，书、登录与已装应用保留。评论区按钮需另装 Release 中的 `CommentScrollPad.apk` 并开启无障碍。详见 `pw4-mod/README.md`。
+**耗电记录**：10 小时 18 分钟日常使用（亮屏 2 小时 4 分钟），电量 100% → 87%；≥2 格约 53 mA（屏亮）、熄屏约 10 mAh/h；无异常唤醒、无 SystemUI 崩溃。
+
+**验证边界与未发布尝试**：12-30 晚间曾尝试把方格条改为单行竖长方格，因 smali 修补引发 SystemUI `VerifyError` 连续三次崩溃，已回退到本版实测通过的横向长方格；该尝试只留调试日志，不发布、不进入 `Readom.sh`。
+
+**安装与升级**：与 zmnqaz 的 v1.0.3 安装方式相同，把本版 Release 的 `Readom.sh` 拷进 Kindle 盘 `documents`；不写原厂分区、不改引导、不覆盖 `data.img`，升级不丢书、登录与已装应用；长按电源键可回 Kindle 原厂系统。评论区滚动按钮需另装 Release 中的 `CommentScrollPad.apk` 并开启无障碍。详见 [`pw4-mod/README.md`](pw4-mod/README.md)。
+
+**本版的独立提交**：前光 0 全灭 → 合盖休眠/唤醒 → 评论区滚动按钮 → 亮度 25 格方格条 → 文档与署名整理。
 
 ---
 
+## 上游 zmnqaz 与 hbyxabc 的原始更新日志（以下原样保留）
+
+# 更新日志
 
 每一版改了什么，以及**在设备上验到哪里了**。这里的每一条都是在那台 Kindle Paperwhite 3
 上跑出来的；没上机的照原样标出来，不含糊过去。这份文件是仓库里的那一份记录，官网的更新日志和

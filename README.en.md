@@ -1,18 +1,121 @@
-<!-- Added by the continuation maintainer; the original text below is unchanged. -->
+<h1 align="center">Readom for Kindle 10th Gen · Continuation</h1>
+
+<p align="center"><b>Continuing the work started by hbyxabc (小蹦大侠) and zmnqaz: a few comfort fixes on top of the PW4 port.</b><br>
+<b>KPW4 only</b> (Kindle Paperwhite 10th generation, 2018; tested on stock firmware 5.18.1.1.1). No other model is supported;
+for the Kindle Paperwhite 3 use the original <a href="https://readom.app">readom.app</a>.<br>
+All four patches were verified on a real device. No stock partitions or bootloader are touched; you can switch back to Kindle at any time.</p>
+
+<p align="center">
+  <a href="#install-this-editionv103-pw4mod-1"><img src="https://img.shields.io/badge/release-v1.0.3--pw4mod--1-1F2937?style=flat-square" alt="Version"></a>
+  <a href="#licence"><img src="https://img.shields.io/badge/licence-Apache--2.0%20%2F%20GPL--2.0-blue?style=flat-square" alt="Licence"></a>
+  <a href="#what-this-edition-adds"><img src="https://img.shields.io/badge/device-Kindle%20Paperwhite%204-0F766E?style=flat-square" alt="Device"></a>
+  <a href="#long-term-maintenance"><img src="https://img.shields.io/badge/status-maintained-15803D?style=flat-square" alt="Status"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1"><b>Download v1.0.3-pw4mod-1</b></a> ·
+  <a href="#install-this-editionv103-pw4mod-1">Install</a> ·
+  <a href="#what-this-edition-adds">Four patches</a> ·
+  <a href="#before-and-after">Before / after</a> ·
+  <a href="CHANGELOG.en.md">Changelog</a> ·
+  <a href="https://github.com/chester1988/kindle_android_readom/issues">Report a problem</a> ·
+  <a href="README.md">中文</a> ·
+  <a href="https://github.com/zmnqaz/kindle_android_readom">Upstream zmnqaz</a>
+</p>
 
 > **This is a continuation repository, not the official Readom repository.**
 > - **Foundation**: Readom was created by [hbyxabc](https://github.com/hbyxabc/readom) (Bilibili: 小蹦大侠) for the Kindle Paperwhite 3; website [readom.app](https://readom.app).
-> - **Port**: [zmnqaz](https://github.com/zmnqaz/kindle_android_readom) ported it to the Kindle Paperwhite 10th generation, released v1.0.3, and stopped updating it; this repository is forked directly from that v1.0.3.
-> - **Continuation**: maintained by [chester1988](https://github.com/chester1988), adding comfort patches on top of v1.0.3 for long-term use.
+> - **Port**: [zmnqaz](https://github.com/zmnqaz/kindle_android_readom) ported it to the Kindle Paperwhite 10th generation and released v1.0.3 before stopping updates. This repository is forked directly from his `kpw4` branch.
+> - **Continuation**: maintained by [chester1988](https://github.com/chester1988), adding four comfort patches on top of v1.0.3 for long-term use.
 >
-> Upstream design, code, credits and licences are preserved unchanged; see the original text below and `THIRD_PARTY.md`.
-> For the Kindle Paperwhite 3 go to [readom.app](https://readom.app); report issues about this continuation here, not to the original author.
->
-> **This edition**: [`v1.0.3-pw4mod-1`](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1), based on zmnqaz's v1.0.3, with a ready-to-install `Readom.sh` and the comment-sheet scroll-button APK; see the top of [`CHANGELOG.en.md`](CHANGELOG.en.md) and [`pw4-mod/README.md`](pw4-mod/README.md).
+> Upstream design, code, credits and licences are preserved unchanged; see the original text below and [`THIRD_PARTY.en.md`](THIRD_PARTY.en.md).
+> **On a Kindle Paperwhite 3, go to [readom.app](https://readom.app)**; report issues with this continuation here, not to the original author.
+
+## What this edition adds
+
+Every item below was tested on a Kindle Paperwhite 4 (stock firmware `5.18.1.1.1`, Readom `v1.0.3`). All changes live in image files on the Kindle's user drive:
+
+| | Patch | What changed | Verified on device |
+|---|---|---|---|
+| 01 | **Frontlight really turns off** | `config_screenBrightnessSettingMinimum` 1 → 0; leftmost = `brightness 0` = frontlight off | Off at 0, all 25 levels kept |
+| 02 | **Lid sleep / wake** | Enabled `rex_hall` `HALL_INPUT_EVENT`, added kernel patch `0038` to report `SW_LID` | Closing sleeps, opening wakes |
+| 03 | **WeRead comment scroll buttons** | Standalone APK `org.readom.commentscrollpad` draws ▲ / ▼ on the comment sheet | Scrolls comments only, no overlap |
+| 04 | **25-cell brightness bar** | Shared `ToggleSeekBar` (quick settings + Settings dialog) redrawn as 25 horizontal cells, − on left, + on right | Tap to pick level, no repeat on −/+, 0 = off |
+
+**Power and smoothness**: patch 04 is custom-drawn with no animation and only redraws when the level changes. 10 h 18 min of everyday use (2 h 4 min screen-on) took the battery from 100% to 87%, with no abnormal wakeups or SystemUI crashes.
+
+### Before and after
+
+<p align="center">
+  <img src="pw4-mod/screenshots/04-before-settings-dialog.png" width="420" alt="Before: thin slider">
+  <img src="pw4-mod/screenshots/04-after-dialog-mid.png" width="420" alt="After: 25-cell bar">
+</p>
+<p align="center"><sub>Left: before　｜　Right: after (Settings → Display → Brightness)</sub></p>
+
+<p align="center">
+  <img src="pw4-mod/screenshots/04-after-qspanel-mid.png" width="420" alt="Quick settings 25-cell bar">
+  <img src="pw4-mod/screenshots/comment-scroll-pad-right.png" width="420" alt="Comment scroll buttons">
+</p>
+<p align="center"><sub>Left: shared by quick settings　｜　Right: ▲ / ▼ on the WeRead comment sheet</sub></p>
+
+## Install this edition (v1.0.3-pw4mod-1)
+
+Download: [`Readom.sh`](https://github.com/chester1988/kindle_android_readom/releases/download/v1.0.3-pw4mod-1/Readom.sh) (16,786,814 bytes, SHA-256 `29bd7334da909fe83501728103004b988a3b3f7eb66c65616a1545d1e9b7b0f3`) ·
+[`CommentScrollPad.apk`](https://github.com/chester1988/kindle_android_readom/releases/download/v1.0.3-pw4mod-1/CommentScrollPad.apk) (16,952 bytes, SHA-256 `f4bab81ade695b80702bbe4ab8349eb604cc7932f712953743469ccb8bc588e6`) ·
+[`SHA256SUMS`](https://github.com/chester1988/kindle_android_readom/releases/download/v1.0.3-pw4mod-1/SHA256SUMS) · [release page](https://github.com/chester1988/kindle_android_readom/releases/tag/v1.0.3-pw4mod-1).
+
+Tested on stock firmware `5.18.1.1.1`. A first install needs about 2.8 GB free space and at least 40% battery; the 194 MB system package is downloaded by the Kindle itself. Jailbreaking follows the upstream method and is outside the scope of this project.
+
+- **Let an AI assistant do it**: send it the text below.
+
+  ```text
+  Please read https://github.com/chester1988/kindle_android_readom#install-this-editionv103-pw4mod-1 and follow it to jailbreak my Kindle 10th generation and install this continuation's Readom.sh.
+  Do everything on the computer that you can yourself, then tell me the result; don't turn it into steps for me.
+  For anything I have to do on the Kindle, give me one step at a time and wait for my reply.
+  ```
+
+- **Step by step**: enable airplane mode, remove update leftovers, temporarily fill free space to block automatic updates → jailbreak with [Sanctuary](https://kindlemodding.org/jailbreaking/Sanctuary/) (or [SpiderCat](https://kindlemodding.org/jailbreaking/SpiderCat/)) → clear the filler, copy this edition's `Readom.sh` into `documents` on the Kindle drive → tap "Readom" in the library. See the [upstream website](https://zmnqaz.github.io/kindle_android_readom/en/#install) for illustrated steps.
+
+- **Optional comment buttons**: install `CommentScrollPad.apk` and enable "Comment scroll buttons" under Android Settings → Accessibility. It is a standalone ordinary APK and does not modify the system image.
+
+**Upgrades and rollback**: no stock partitions, bootloader or `data.img` are touched; upgrading keeps your books, sign-in and apps. Long-press power in Android to reboot into the Kindle system. See [`pw4-mod/README.md`](pw4-mod/README.md) for details.
+
+## How this edition differs from zmnqaz v1.0.3
+
+| | zmnqaz v1.0.3 | This continuation v1.0.3-pw4mod-1 |
+|---|---|---|
+| Maintenance | Stopped after v1.0.3 (Nov 2026) | Maintained by chester1988, one patch per release |
+| Lowest brightness | Still faintly lit | 0 = frontlight completely off |
+| Lid behaviour | No lid sleep | Sleep on close, wake on open |
+| Comment sheet | Swipe may turn the page | ▲ / ▼ short scroll, never blocks text |
+| Brightness control | Thin slider | 25-cell bar, tap to pick, no −/+ repeat |
+| Install / rollback | No stock partitions, `data.img` untouched | Unchanged |
+
+## Repository layout
+
+```text
+pw4-mod/
+├── README.md                 # Patch handbook: internals, files, build chain, verification
+├── apps/CommentScrollPad/    # Source of the standalone comment scroll APK
+├── patches/                  # 25-cell ToggleSeekBar smali source
+├── tools/                    # vdex dequicken, in-place ext4 image patch, deploy helpers
+├── docs/                     # Brightness grid debug log and archived upstream issue drafts
+└── screenshots/              # Real-device before/after screenshots
+```
+
+Each patch is a separate commit so any step can be reverted independently.
+
+## Long-term maintenance
+
+Following the upstream principles: **preserve credits, never touch stock partitions or bootloader, verify on device, keep binaries out of the source tree, one change per commit**. Each future patch gets its own commit, tag and Release with a ready-to-install `Readom.sh`.
+
+---
+
+## Original zmnqaz v1.0.3 README (preserved verbatim)
 
 <h1 align="center">Readom for the Kindle 10th generation</h1>
 
-<p align="center"><b>WeRead on a Kindle Paperwhite 4.</b><br><b>KPW4 only</b> (Kindle Paperwhite 10th generation, 2018; tested on stock firmware 5.18.1.1.1, other versions install but are untested); no other model is supported. For the Kindle Paperwhite 3, use the original, <a href="https://readom.app">readom.app</a>.<br>Readom's Android 8.1, ported to the Kindle Paperwhite 4 (10th generation, 2018). The Kindle's own system stays as it is.</p>
+<p align="center"><b>WeRead on a Kindle Paperwhite 4.</b><br><b>KPW4 only</b> (Kindle Paperwhite 10th generation, 2018; stock firmware 5.18.1 or 5.18.1.1.1, both tested; update an older one to 5.18.1.1.1 first); no other model is supported. For the Kindle Paperwhite 3, use the original, <a href="https://readom.app">readom.app</a>.<br>Readom's Android 8.1, ported to the Kindle Paperwhite 4 (10th generation, 2018). The Kindle's own system stays as it is.</p>
 
 <p align="center">
   <a href="https://github.com/zmnqaz/kindle_android_readom/actions/workflows/tests.yml"><img src="https://github.com/zmnqaz/kindle_android_readom/actions/workflows/tests.yml/badge.svg?branch=kpw4" alt="Tests"></a>
@@ -33,7 +136,7 @@
 
 ## Installing (v1.0.3)
 
-Download: [`Readom.sh`](https://github.com/zmnqaz/kindle_android_readom/releases/download/v1.0.3/Readom.sh) (about 17 MB) · [release page](https://github.com/zmnqaz/kindle_android_readom/releases/tag/v1.0.3). Tested on stock firmware 5.18.1.1.1; other versions are untested. A first install needs 2.8 GB free and at least 40% battery; the 194 MB system package is downloaded by the Kindle itself.
+Download: [`Readom.sh`](https://github.com/zmnqaz/kindle_android_readom/releases/download/v1.0.3/Readom.sh) (about 17 MB) · [release page](https://github.com/zmnqaz/kindle_android_readom/releases/tag/v1.0.3). Stock firmware 5.18.1 and 5.18.1.1.1 are supported, both tested; an older one (5.16, 5.17) is updated to 5.18.1.1.1 first. A first install needs 2.8 GB free and at least 40% battery; the 194 MB system package is downloaded by the Kindle itself.
 
 - **Let an AI assistant do it**: send it the text below. It does the computer's part following the [install guide](https://zmnqaz.github.io/kindle_android_readom/install_pw4.md); you plug and unplug the cable and tap on the Kindle.
 
